@@ -1,5 +1,9 @@
 # GiftLink
 
+[Open the live demo](https://member1wutanglan.github.io/fullstack-capstone-project/)
+
+The GitHub Pages demo supports browsing, search and item details using sample data. Run the full application below for accounts, reservations and comments.
+
 Give away household goods and reserve free items in Tucson. This independent implementation uses original React components and 16 fictional listings.
 
 ## Run on a Mac

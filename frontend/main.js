@@ -14,6 +14,7 @@ import {
 import RegisterPage from "./RegisterPage";
 import LoginPage from "./LoginPage";
 import "./style.css";
+const demo = window.location.hostname.endsWith(".github.io");
 const icons = {
   Furniture: Armchair,
   Kitchen: CookingPot,
@@ -51,6 +52,24 @@ function App() {
     }
   };
   async function api(path, method = "GET", data) {
+    if (demo) {
+      const items = require("./sample-items.json");
+      if (path === "gifts") return items;
+      if (path.startsWith("gifts/"))
+        return items.find((item) => item._id === path.split("/")[1]);
+      const query = new URLSearchParams(path.split("?")[1]);
+      const category = query.get("category");
+      const words = (query.get("q") || "").toLowerCase().trim().split(/\s+/);
+      return items.filter(
+        (item) =>
+          (!category || item.category === category) &&
+          words.every((word) =>
+            [item.name, item.location, item.description].some((field) =>
+              field.toLowerCase().includes(word),
+            ),
+          ),
+      );
+    }
     const res = await fetch("/api/" + path, {
       method,
       headers: {
@@ -87,12 +106,27 @@ function App() {
           <button className="plain" onClick={() => go("browse")}>
             Browse
           </button>
-          <button className="plain" onClick={() => go(user ? "post" : "login")}>
-            Give an item
-          </button>
-          <button onClick={() => go(user ? "profile" : "login")}>
-            {user ? "Profile" : "Sign in"}
-          </button>
+          {demo ? (
+            <a
+              className="plain"
+              href="https://github.com/Member1WutangLan/fullstack-capstone-project"
+            >
+              View code
+            </a>
+          ) : (
+            <>
+              {" "}
+              <button
+                className="plain"
+                onClick={() => go(user ? "post" : "login")}
+              >
+                Give an item
+              </button>
+              <button onClick={() => go(user ? "profile" : "login")}>
+                {user ? "Profile" : "Sign in"}
+              </button>
+            </>
+          )}
         </nav>
       </header>
       <main>
@@ -266,6 +300,7 @@ function App() {
         {page === "browse" && (
           <>
             <h2>Free near you</h2>
+            {demo && <small>DEMO · SAMPLE LISTINGS</small>}
             <form
               className="search"
               onSubmit={submit(async (data) =>
@@ -313,46 +348,60 @@ function App() {
               {gift.location} · {gift.category}
             </b>
             <p>{gift.description}</p>
-            <button
-              disabled={!gift.available}
-              onClick={() =>
-                user
-                  ? run(async () => {
-                      await api("gifts/" + gift._id + "/claim", "PATCH");
-                      await detail(gift._id);
-                    })
-                  : go("login")
-              }
-            >
-              {gift.available ? "Reserve item" : "Reserved"}
-            </button>
-            <h3>Community comments</h3>
-            {gift.comments.map((c, i) => (
-              <p key={i}>
-                <b>{c.name}</b> {c.text}
+            {demo ? (
+              <p>
+                Sample listing · Reservations and comments are available in the
+                full app.
               </p>
-            ))}
-            {user ? (
-              <form
-                onSubmit={submit(async (data, form) => {
-                  await api("gifts/" + gift._id + "/comments", "POST", data);
-                  form.reset();
-                  await detail(gift._id);
-                })}
-              >
-                <textarea
-                  aria-label="Public comment"
-                  name="text"
-                  placeholder="Public comment. Keep personal details private."
-                  required
-                  maxLength="500"
-                />
-                <button>Post comment</button>
-              </form>
             ) : (
-              <button className="plain" onClick={() => go("login")}>
-                Sign in to comment
-              </button>
+              <>
+                {" "}
+                <button
+                  disabled={!gift.available}
+                  onClick={() =>
+                    user
+                      ? run(async () => {
+                          await api("gifts/" + gift._id + "/claim", "PATCH");
+                          await detail(gift._id);
+                        })
+                      : go("login")
+                  }
+                >
+                  {gift.available ? "Reserve item" : "Reserved"}
+                </button>
+                <h3>Community comments</h3>
+                {gift.comments.map((c, i) => (
+                  <p key={i}>
+                    <b>{c.name}</b> {c.text}
+                  </p>
+                ))}
+                {user ? (
+                  <form
+                    onSubmit={submit(async (data, form) => {
+                      await api(
+                        "gifts/" + gift._id + "/comments",
+                        "POST",
+                        data,
+                      );
+                      form.reset();
+                      await detail(gift._id);
+                    })}
+                  >
+                    <textarea
+                      aria-label="Public comment"
+                      name="text"
+                      placeholder="Public comment. Keep personal details private."
+                      required
+                      maxLength="500"
+                    />
+                    <button>Post comment</button>
+                  </form>
+                ) : (
+                  <button className="plain" onClick={() => go("login")}>
+                    Sign in to comment
+                  </button>
+                )}
+              </>
             )}
           </article>
         )}

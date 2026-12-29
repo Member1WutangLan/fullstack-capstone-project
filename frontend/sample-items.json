@@ -1,0 +1,146 @@
+[
+  {
+    "_id": "6b33f6c37b96327a8cc1de9f",
+    "seed": 15,
+    "available": true,
+    "category": "Furniture",
+    "description": "Curved wood back and a woven seat.",
+    "location": "Barrio Viejo",
+    "name": "Walnut chair"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de9e",
+    "seed": 14,
+    "available": true,
+    "category": "Kitchen",
+    "description": "Glass coffee press with steel filter.",
+    "location": "West University",
+    "name": "French press"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de9d",
+    "seed": 13,
+    "available": true,
+    "category": "Garden",
+    "description": "Six small starts ready for planting.",
+    "location": "Armory Park",
+    "name": "Basil seedlings"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de9c",
+    "seed": 12,
+    "available": true,
+    "category": "Home",
+    "description": "Adjustable brass lamp with LED bulb.",
+    "location": "Sam Hughes",
+    "name": "Reading lamp"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de9b",
+    "seed": 11,
+    "available": true,
+    "category": "Books",
+    "description": "Illustrated baking guide.",
+    "location": "Barrio Viejo",
+    "name": "Bread cookbook"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de9a",
+    "seed": 10,
+    "available": true,
+    "category": "Home",
+    "description": "Pair of natural linen panels.",
+    "location": "West University",
+    "name": "Linen curtains"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de99",
+    "seed": 9,
+    "available": true,
+    "category": "Electronics",
+    "description": "Full size wired keyboard.",
+    "location": "Armory Park",
+    "name": "USB keyboard"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de98",
+    "seed": 8,
+    "available": true,
+    "category": "Garden",
+    "description": "Green metal can with removable rose.",
+    "location": "Sam Hughes",
+    "name": "Watering can"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de97",
+    "seed": 7,
+    "available": true,
+    "category": "Kitchen",
+    "description": "Eight quart stainless steel with lid.",
+    "location": "Barrio Viejo",
+    "name": "Stock pot"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de96",
+    "seed": 6,
+    "available": true,
+    "category": "Furniture",
+    "description": "Folding bench for two.",
+    "location": "West University",
+    "name": "Patio bench"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de95",
+    "seed": 5,
+    "available": true,
+    "category": "Books",
+    "description": "Two guides to desert birds.",
+    "location": "Armory Park",
+    "name": "Field guides"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de94",
+    "seed": 4,
+    "available": true,
+    "category": "Home",
+    "description": "Flat weave cotton rug, washed.",
+    "location": "Sam Hughes",
+    "name": "Woven rug"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de93",
+    "seed": 3,
+    "available": true,
+    "category": "Electronics",
+    "description": "USB powered stereo pair.",
+    "location": "Barrio Viejo",
+    "name": "Desk speakers"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de92",
+    "seed": 2,
+    "available": true,
+    "category": "Garden",
+    "description": "Three terracotta pots with drainage holes.",
+    "location": "West University",
+    "name": "Plant pots"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de91",
+    "seed": 1,
+    "available": true,
+    "category": "Kitchen",
+    "description": "Four blue glazed mugs.",
+    "location": "Armory Park",
+    "name": "Ceramic mugs"
+  },
+  {
+    "_id": "6b33f6c37b96327a8cc1de90",
+    "seed": 0,
+    "available": true,
+    "category": "Furniture",
+    "description": "Solid oak with a small water ring.",
+    "location": "Sam Hughes",
+    "name": "Oak side table"
+  }
+]

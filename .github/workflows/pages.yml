@@ -1,0 +1,49 @@
+name: Publish GiftLink to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Check the live landing page in Chrome
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          curl --retry 8 --retry-all-errors --retry-delay 4 -fsSL "$SITE_URL" | grep GiftLink
+          command -v import >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y imagemagick)
+          export DISPLAY=:98
+          Xvfb :98 -screen 0 1440x1000x24 &
+          sleep 2
+          google-chrome --user-data-dir="$RUNNER_TEMP/preview" --no-first-run --no-default-browser-check --disable-gpu --disable-background-networking --window-size=1440,1000 --window-position=0,0 "$SITE_URL" &
+          sleep 10
+          import -window root deployed_landingpage.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: landing-page
+          path: deployed_landingpage.png
