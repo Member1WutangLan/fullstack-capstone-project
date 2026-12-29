@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  app:
+    build: .
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017/giftlink
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+    ports:
+      - "127.0.0.1:3000:3000"
+    command: ["sh","-c","node scripts/seed.js && exec node backend/app.js"]
+volumes:
+  data:

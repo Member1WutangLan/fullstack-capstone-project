@@ -1,0 +1,31 @@
+{
+  "name": "fullstack-capstone-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "backend/app.js",
+  "scripts": {
+    "test": "node --test scripts/test.js",
+    "start": "node backend/app.js",
+    "seed": "node scripts/seed.js",
+    "build": "esbuild frontend/main.js --bundle --loader:.js=jsx --minify --outfile=dist/app.js && cp frontend/index.html dist/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.96.0",
+    "mongodb": "^6.22.0",
+    "natural": "^8.2.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

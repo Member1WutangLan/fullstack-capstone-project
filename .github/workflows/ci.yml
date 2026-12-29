@@ -1,0 +1,43 @@
+name: GiftLink CI and delivery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Build container
+        run: docker build -t giftlink .
+      - name: Smoke test container
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          docker run --rm --network host giftlink node scripts/seed.js
+          docker run -d --name giftlink --network host -e JWT_SECRET giftlink
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3000/ | grep GiftLink
+          curl -fsS http://127.0.0.1:3000/api/gifts | grep 'Walnut chair'
+      - name: Publish image to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
+          docker tag giftlink "$image"
+          docker push "$image"
